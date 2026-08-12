@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UAE E-Invoicing 2026: The Plain Guide + Deadline Checker</title>
+<meta name="description" content="Plain-English guide to the UAE's 2026 e-invoicing mandate: the Peppol 5-corner model, the PINT-AE (UBL 2.1 XML) format, and when you must appoint an Accredited Service Provider. Includes a deadline checker.">
+<link rel="canonical" href="https://getmotley.github.io/uae-einvoicing-guide/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://getmotley.github.io/uae-einvoicing-guide/">
+<meta property="og:title" content="UAE E-Invoicing 2026: The Plain Guide">
+<meta property="og:description" content="What the UAE e-invoicing mandate means, the PINT-AE format, and your ASP deadline. Free, no signup.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FF4D00">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' fill='%23F4EFE6'/%3E%3Ccircle cx='11' cy='11' r='8' fill='%23111'/%3E%3Crect x='24' y='3' width='15' height='15' transform='rotate(45 31 10)' fill='%23FF4D00'/%3E%3Cpath d='M3 39 L11 24 L19 39 Z' fill='%23FF4D00'/%3E%3Crect x='25' y='24' width='15' height='15' fill='%23111'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#F4EFE6;--card:#FBF7EF;--ink:#111111;--cut:#FF4D00;--muted:#6a6459}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Familjen Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .disp{font-family:"Archivo","Familjen Grotesk",sans-serif;font-weight:900;font-stretch:125%;letter-spacing:-.02em;line-height:.98;text-transform:uppercase}
+  .num{font-variant-numeric:tabular-nums lining-nums}
+  a{color:var(--ink)}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  .top{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .brand .name{font-family:"Archivo",sans-serif;font-weight:900;font-stretch:125%;font-size:19px;letter-spacing:.02em;text-transform:uppercase}
+  .top .back{font-size:13px;font-weight:600;color:var(--muted);text-decoration:none}
+  .top .back:hover{color:var(--ink)}
+  h1{font-size:clamp(28px,6vw,46px);margin:16px 0 4px}
+  h1 .o{color:var(--cut)}
+  .answer{font-size:16.5px;margin:0 0 22px;max-width:60ch;color:var(--ink)}
+  .answer b{font-weight:700}
+  .card{border:3px solid var(--ink);background:var(--card);box-shadow:8px 8px 0 var(--ink);padding:22px}
+  .card .clab{font-family:"Archivo",sans-serif;font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:16px;margin:0 0 14px}
+  .card .clab .o{color:var(--cut)}
+  .field{margin-bottom:14px}
+  label{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+  .inwrap{display:flex;align-items:stretch;border:3px solid var(--ink);background:#fff}
+  .inwrap .cur{display:flex;align-items:center;padding:0 12px;font-weight:700;font-size:13px;background:var(--ink);color:var(--paper)}
+  .inwrap input{flex:1;min-width:0;border:0;padding:12px;font-family:"Familjen Grotesk",sans-serif;font-weight:600;font-size:17px;color:var(--ink)}
+  .inwrap input:focus{outline:none}
+  .inwrap:focus-within{box-shadow:4px 4px 0 var(--cut)}
+  .toggle{display:flex;border:3px solid var(--ink)}
+  .toggle button{flex:1;font-family:"Familjen Grotesk",sans-serif;font-weight:700;font-size:14px;background:#fff;color:var(--ink);border:0;padding:11px;cursor:pointer}
+  .toggle button+button{border-left:3px solid var(--ink)}
+  .toggle button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .verdict{margin-top:20px;border-top:3px dashed var(--ink);padding-top:16px}
+  .verdict .lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  .verdict .big{font-size:clamp(26px,6vw,40px);margin:2px 0 6px}
+  .verdict .big .o{color:var(--cut)}
+  .verdict .days{display:inline-block;margin-top:8px;border:3px solid var(--cut);background:#fff3ee;padding:8px 12px;font-weight:700;font-size:15px}
+  .verdict p{color:#3a3833;font-size:14.5px;margin:12px 0 0}
+  section{margin:44px 0 0}
+  h2{font-family:"Archivo",sans-serif;font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:clamp(21px,4.3vw,30px);margin:0 0 12px}
+  h2 .o{color:var(--cut)}
+  .steps{list-style:none;padding:0;margin:0;counter-reset:s}
+  .steps li{position:relative;padding:0 0 16px 44px;counter-increment:s}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:-2px;font-family:"Archivo",sans-serif;font-weight:900;font-size:20px;color:var(--cut)}
+  .steps b{font-weight:700}
+  .tl{list-style:none;padding:0;margin:0;border-top:3px solid var(--ink)}
+  .tl li{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #1112;font-size:14.5px}
+  .tl .d{color:var(--cut);font-weight:700;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+  .note{color:var(--muted);font-size:14px;margin:12px 0 0;line-height:1.55}
+  details{border:3px solid var(--ink);background:var(--card);margin-top:12px}
+  summary{cursor:pointer;padding:14px 16px;font-weight:700;list-style:none;position:relative}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:16px;top:12px;color:var(--cut);font-weight:900;font-size:20px}
+  details[open] summary::after{content:"\2013"}
+  details .body{padding:0 16px 15px;color:#3a3833;font-size:14.5px}
+  .also{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .also a{border:3px solid var(--ink);background:var(--card);padding:11px 16px;font-weight:700;font-size:14px;text-decoration:none;box-shadow:4px 4px 0 var(--ink)}
+  .also a:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+  .also a .o{color:var(--cut)}
+  .disclaim{margin-top:26px;border:3px solid var(--ink);padding:14px 16px;font-size:13px;color:var(--muted);line-height:1.55;background:var(--card)}
+  .disclaim b{color:var(--ink)}
+  footer{margin:36px 0 60px;padding-top:18px;border-top:3px solid var(--ink);font-size:13px;color:var(--muted);line-height:1.55}
+  footer b{color:var(--ink);font-family:"Archivo",sans-serif;font-weight:900;font-stretch:112%;text-transform:uppercase}
+  footer a{color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <a class="brand" href="https://getmotley.github.io/">
+      <svg width="30" height="30" viewBox="0 0 42 42" aria-hidden="true">
+        <circle cx="11" cy="11" r="8" fill="#111"/><rect x="24" y="3" width="15" height="15" transform="rotate(45 31 10)" fill="#FF4D00"/>
+        <path d="M3 39 L11 24 L19 39 Z" fill="#FF4D00"/><rect x="25" y="24" width="15" height="15" fill="#111"/>
+      </svg>
+      <span class="name">Motley</span>
+    </a>
+    <a class="back" href="https://getmotley.github.io/">&larr; all tools</a>
+  </div>
+
+  <h1 class="disp">UAE E-Invoicing <span class="o">2026</span></h1>
+  <p class="answer">From 2026 the UAE is making e-invoicing mandatory. Invoices must be issued as structured <b>PINT-AE (UBL 2.1 XML)</b> and exchanged over the <b>Peppol</b> network through an <b>Accredited Service Provider (ASP)</b>. PDF, scans and Excel no longer count. You do not build the XML yourself; you appoint an ASP that converts and routes it. Check your deadline below.</p>
+
+  <div class="card">
+    <div class="clab">When is <span class="o">your</span> deadline?</div>
+    <div class="field">
+      <label>Are you VAT-registered in the UAE?</label>
+      <div class="toggle" role="group" aria-label="VAT registered">
+        <button id="vat-yes" aria-pressed="true">Yes</button>
+        <button id="vat-no" aria-pressed="false">No</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="rev">Annual revenue</label>
+      <div class="inwrap"><span class="cur">AED</span><input id="rev" class="num" type="number" min="0" step="100000" value="4000000" inputmode="numeric"></div>
+    </div>
+    <div class="verdict" id="verdict"></div>
+  </div>
+
+  <section>
+    <h2>What it actually <span class="o">is</span></h2>
+    <p class="note" style="color:#3a3833;font-size:15.5px">The UAE is rolling out a decentralised "5-corner" e-invoicing model built on Peppol. In plain terms: you and your buyer each connect to the Peppol network through your own accredited provider. Your provider takes your invoice, converts it into the required <b>PINT-AE (UBL 2.1 XML)</b> structure, validates it, sends it over Peppol to the buyer's provider, and reports the tax data to the Federal Tax Authority. A human-readable PDF can still exist alongside, but the legal invoice is the structured XML.</p>
+  </section>
+
+  <section>
+    <h2>The <span class="o">timeline</span></h2>
+    <ul class="tl">
+      <li><span>Voluntary pilot phase opens</span><span class="d">1 Jul 2026</span></li>
+      <li><span>Large businesses (revenue &ge; AED 50M) appoint an ASP</span><span class="d">by 30 Oct 2026</span></li>
+      <li><span>Large businesses: mandatory e-invoicing</span><span class="d">1 Jan 2027</span></li>
+      <li><span>All other VAT-registered businesses appoint an ASP</span><span class="d">by 31 Mar 2027</span></li>
+      <li><span>Everyone else: mandatory e-invoicing</span><span class="d">1 Jul 2027</span></li>
+    </ul>
+    <p class="note">Dates follow the Ministry of Finance's announced phasing and can be refined; confirm against the latest FTA guidance.</p>
+  </section>
+
+  <section>
+    <h2>What you must <span class="o">do</span></h2>
+    <ol class="steps">
+      <li><b>Appoint a Ministry of Finance-accredited ASP</b> before your deadline above. This is the one hard requirement; the ASP does the conversion and Peppol exchange for you.</li>
+      <li><b>Get your invoice data clean and complete.</b> PINT-AE requires structured fields (tax registration numbers, line items, tax categories), so gaps in your current invoices will need fixing.</li>
+      <li><b>Connect your billing or ERP system</b> to the ASP so invoices flow automatically, rather than being re-keyed. This is the part that takes real lead time, so start before the deadline.</li>
+      <li><b>Stop relying on PDF or Excel as the invoice.</b> Those remain fine as a human-readable copy, but the compliant invoice is the structured XML exchanged over Peppol.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Frequently asked <span class="o">questions</span></h2>
+    <details><summary>Do I have to build the PINT-AE XML myself?</summary><div class="body">No. You appoint an accredited service provider (ASP), and the ASP converts your invoice into the PINT-AE (UBL 2.1 XML) format, validates it, exchanges it over Peppol and reports it to the FTA. Your job is to have clean invoice data and to connect your system to an ASP.</div></details>
+    <details><summary>Can I still send a PDF invoice?</summary><div class="body">A PDF can exist as a human-readable copy, but once you are in scope the legally valid invoice is the structured XML exchanged over Peppol. PDF, scanned images and Excel on their own are not accepted.</div></details>
+    <details><summary>When is my deadline?</summary><div class="body">Large businesses (revenue AED 50M or more) must appoint an ASP by 30 October 2026 and go live 1 January 2027. All other VAT-registered businesses appoint by 31 March 2027 and go live 1 July 2027. A voluntary pilot opened 1 July 2026.</div></details>
+    <details><summary>What is Peppol and the "5-corner" model?</summary><div class="body">Peppol is an international network for exchanging structured business documents. In the UAE's 5-corner model, the supplier and buyer each connect through their own ASP, and a fifth corner (the FTA) receives the reported tax data.</div></details>
+  </section>
+
+  <div class="also">
+    <a href="https://getmotley.github.io/uae-corporate-tax-calculator/">UAE corporate tax <span class="o">calculator</span> &rarr;</a>
+    <a href="mailto:cairns.motley.crew@gmail.com?subject=UAE%20e-invoicing%20guide%20feedback">Something out of date? <span class="o">Tell us</span></a>
+  </div>
+
+  <div class="disclaim">
+    <b>Not tax or legal advice.</b> This is a free plain-English summary of the UAE's announced e-invoicing mandate (Peppol 5-corner, PINT-AE / UBL 2.1 XML, ASP appointment, phased 2026 to 2027). Dates and scope can change and the details depend on your business. Confirm your obligations with the Federal Tax Authority, the Ministry of Finance, or an accredited service provider before you act.
+  </div>
+
+  <footer>
+    <p><b>Motley</b> &nbsp; free tools and guides for people who run small businesses &nbsp;&middot;&nbsp; <a href="https://getmotley.github.io/">getmotley.github.io</a>. Summary of public MoF/FTA guidance, not affiliated with the UAE government, not advice.</p>
+  </footer>
+
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"UAE E-Invoicing Deadline Checker","url":"https://getmotley.github.io/uae-einvoicing-guide/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Do I have to build the PINT-AE XML myself?","acceptedAnswer":{"@type":"Answer","text":"No. You appoint an accredited service provider (ASP) that converts your invoice into PINT-AE (UBL 2.1 XML), validates it, exchanges it over Peppol and reports it to the FTA."}},
+{"@type":"Question","name":"Can I still send a PDF invoice?","acceptedAnswer":{"@type":"Answer","text":"A PDF can exist as a readable copy, but the legally valid invoice is the structured XML exchanged over Peppol. PDF, scans and Excel alone are not accepted."}},
+{"@type":"Question","name":"When is my UAE e-invoicing deadline?","acceptedAnswer":{"@type":"Answer","text":"Large businesses (revenue AED 50M+) appoint an ASP by 30 October 2026 and go live 1 January 2027. Other VAT-registered businesses appoint by 31 March 2027 and go live 1 July 2027."}},
+{"@type":"Question","name":"What is Peppol and the 5-corner model?","acceptedAnswer":{"@type":"Answer","text":"Peppol is an international network for exchanging structured invoices. In the UAE 5-corner model the supplier and buyer each connect through their own ASP, and the FTA receives the reported tax data."}}]}]}
+</script>
+
+<script>
+(function(){
+  var vat=true;
+  var $=function(id){return document.getElementById(id)};
+  function daysTo(y,m,d){
+    var now=new Date(); var t=new Date(y,m-1,d);
+    return Math.ceil((t-now)/86400000);
+  }
+  function render(){
+    var rev=+$('rev').value||0;
+    var v=$('verdict');
+    if(!vat){
+      v.innerHTML='<div class="lab">Your status</div><div class="big disp">Likely <span class="o">out of scope</span></div><p>The mandate applies to VAT-registered businesses. If you are not VAT-registered you are generally not in scope yet, but check whether you should be registered at all, and watch for later phases.</p>';
+      return;
+    }
+    var large=rev>=50000000;
+    var appointBy=large?'30 October 2026':'31 March 2027';
+    var golive=large?'1 January 2027':'1 July 2027';
+    var dLeft=large?daysTo(2026,10,30):daysTo(2027,3,31);
+    var band=large?'Large business (revenue AED 50M or more)':'VAT-registered business (under AED 50M)';
+    var daysHtml = dLeft>0 ? '<div class="days num">'+dLeft.toLocaleString('en-US')+' days to appoint an ASP</div>' : '<div class="days num">Deadline has passed &mdash; appoint an ASP now</div>';
+    v.innerHTML='<div class="lab">'+band+'</div>'+
+      '<div class="big disp">Appoint an ASP <span class="o">by '+appointBy+'</span></div>'+
+      daysHtml+
+      '<p>Mandatory e-invoicing starts for you on <b>'+golive+'</b>. The voluntary pilot has been open since 1 July 2026, so you can start earlier. The slow part is connecting your billing system to the ASP, so do not leave it to the deadline.</p>';
+  }
+  function setVat(b){vat=b;$('vat-yes').setAttribute('aria-pressed',b);$('vat-no').setAttribute('aria-pressed',!b);render();}
+  $('vat-yes').addEventListener('click',function(){setVat(true)});
+  $('vat-no').addEventListener('click',function(){setVat(false)});
+  $('rev').addEventListener('input',render);
+  render();
+})();
+</script>
+</body>
+</html>
